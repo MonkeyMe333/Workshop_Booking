@@ -11,7 +11,7 @@ public record WorkshopRequest(
     String title,
 
     @NotBlank(message = "Must not be blank.")
-    @Size(max = 100, message = "must not exceed {max} characters.")
+    @Size(max = 40, message = "must not exceed {max} characters.")
     String category,
 
     @NotBlank(message = "Must not be blank.")

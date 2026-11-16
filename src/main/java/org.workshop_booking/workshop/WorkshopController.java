@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@RequestMapping("/workshop")
+@RequestMapping("/workshops")
 public class WorkshopController {
     private WorkshopService service;
 
