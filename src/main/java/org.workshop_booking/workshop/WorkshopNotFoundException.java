@@ -5,7 +5,7 @@ public class WorkshopNotFoundException extends RuntimeException {
     private final Long id;
 
     public WorkshopNotFoundException(long id) {
-	super("Workshop " + id + " dose not exist.");
+	super("Workshop " + id + " does not exist.");
 	this.id = id;
     }
 
