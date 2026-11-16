@@ -4,7 +4,7 @@ public class ResourceNotFoundException extends RuntimeException {
     private final String resource;
     private final Long id;
     public ResourceNotFoundException(String resource, Long id) {
-	super(resource + ' ' + id + " dose not exist.");
+	super(resource + ' ' + id + " does not exist.");
 	this.resource = resource;
 	this.id = id;
     }
