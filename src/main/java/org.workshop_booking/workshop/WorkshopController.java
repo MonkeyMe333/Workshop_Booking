@@ -49,6 +49,11 @@ public class WorkshopController {
 	return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
+    @PostMapping("/{id}")
+    public ResponseEntity<WorkshopResponse> malformedCreateWorkshop(@PathVariable String id, @Valid @RequestBody WorkshopRequest request) {
+	return createWorkshop(request);
+    }
+
     @PutMapping("/{id}")
     public WorkshopResponse updateWorkshop(@PathVariable Long id, @Valid @RequestBody WorkshopRequest request) {
 	return service.update(id, request);
