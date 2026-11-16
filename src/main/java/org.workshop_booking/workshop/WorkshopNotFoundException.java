@@ -1,15 +1,9 @@
 package org.workshop_booking.workshop;
 
-public class WorkshopNotFoundException extends RuntimeException {
+import org.workshop_booking.error.ResourceNotFoundException;
 
-    private final Long id;
-
+public class WorkshopNotFoundException extends ResourceNotFoundException {
     public WorkshopNotFoundException(long id) {
-	super("Workshop " + id + " does not exist.");
-	this.id = id;
-    }
-
-    public Long getId() {
-	return id;
+	super("Book", id);
     }
 }
