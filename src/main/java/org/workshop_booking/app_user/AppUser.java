@@ -2,7 +2,6 @@ package org.workshop_booking.app_user;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
-import org.hibernate.annotations.JdbcTypeCode;
 
 @Entity
 @Table(name = "app_user")
@@ -19,7 +18,7 @@ public class AppUser {
     private String email;
 
     @Column(nullable = false)
-    private String password;
+    private String passwordHash;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -28,10 +27,10 @@ public class AppUser {
     public AppUser() {
     }
 
-    public AppUser(String fullName, String email, String password, Role role) {
+    public AppUser(String fullName, String email, String passwordHash, Role role) {
 	this.fullName = fullName;
 	this.email = email;
-	this.password = password;
+	this.passwordHash = passwordHash;
 	this.role = role;
     }
 
@@ -47,8 +46,8 @@ public class AppUser {
 	return email;
     }
 
-    public String getPassword() {
-	return password;
+    public String getPasswordHash() {
+	return passwordHash;
     }
 
     public Role getRole() {

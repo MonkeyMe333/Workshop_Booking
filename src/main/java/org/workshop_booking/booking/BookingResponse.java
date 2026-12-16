@@ -11,7 +11,7 @@ public record BookingResponse(Long id, AppUser user, Workshop workshop, Timestam
 		booking.getId(),
 		booking.getUser(),
 		booking.getWorkshop(),
-		booking.getBookedTime()
+		booking.getBookedAt()
 	);
     }
 }

@@ -6,7 +6,7 @@ public record AppUserResponse(Long id, String fullName, String email, String pas
 		appUser.getId(),
 		appUser.getFullName(),
 		appUser.getEmail(),
-		appUser.getPassword(),
+		appUser.getPasswordHash(),
 		appUser.getRole()
 	);
     }
