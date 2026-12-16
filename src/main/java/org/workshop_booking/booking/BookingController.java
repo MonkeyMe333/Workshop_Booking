@@ -5,7 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import org.workshop_booking.app_user.AppUserDetails;
+import org.workshop_booking.app_user.AppUser;
 import org.workshop_booking.error.ActionRefusedException;
 
 @Controller
@@ -19,8 +19,8 @@ public class BookingController {
     }
 
     @GetMapping
-    public String list(@AuthenticationPrincipal AppUserDetails user, Model model) {
-        model.addAttribute("bookings", bookingService.findForStudent(user.getId()));
+    public String list(@AuthenticationPrincipal AppUser user, Model model) {
+        model.addAttribute("bookings", bookingService.findUserBookings(user.getId()));
         return "bookings/list";
     }
 
