@@ -3,7 +3,6 @@ package org.workshop_booking.workshop;
 import jakarta.persistence.*;
 
 import java.sql.Timestamp;
-import java.time.LocalDate;
 
 @Entity
 @Table(name = "workshop")
