@@ -4,6 +4,6 @@ import org.workshop_booking.error.ResourceNotFoundException;
 
 public class WorkshopNotFoundException extends ResourceNotFoundException {
     public WorkshopNotFoundException(long id) {
-	super("Book", id);
+	super("Workshop", id);
     }
 }

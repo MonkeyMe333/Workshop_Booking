@@ -2,6 +2,10 @@ package org.workshop_booking.booking;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.workshop_booking.workshop.Workshop;
+
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Service
 @Transactional(readOnly = true)
@@ -10,5 +14,17 @@ public class BookingService {
 
     public BookingService(BookingRepository repository) {
 	this.repository = repository;
+    }
+
+    @Transactional
+    public boolean cancel(Long id) {
+	if (!repository.existsById(id))
+	    throw new BookingNotFoundException(id);
+	Workshop workshop = repository.getReferenceById(id).getWorkshop();
+	Timestamp now = Timestamp.valueOf(LocalDateTime.now());
+	if (workshop.getStartTime().after(now))
+	    throw new WorkshopAlreadyStartedException(workshop.getId());
+	repository.deleteById(id);
+	return true;
     }
 }

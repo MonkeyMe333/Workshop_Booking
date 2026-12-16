@@ -25,11 +25,9 @@ public class BookingController {
     }
 
     @PostMapping("/{id}/cancel")
-    public String cancel(@PathVariable Long id,
-                         @AuthenticationPrincipal AppUserDetails user,
-                         RedirectAttributes redirect) {
+    public String cancel(@PathVariable Long id, RedirectAttributes redirect) {
         try {
-            bookingService.cancel(id, user.getId());
+            bookingService.cancel(id);
         } catch (ActionRefusedException e) {
             redirect.addFlashAttribute("errorMessage", e.getMessage());
             return "redirect:/bookings";
