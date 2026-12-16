@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Workshops</title>
+</head>
+<body>
+<h1>Workshops</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Presenter</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="w : ${workshops}">
+        <td th:text="${w.title}">Sample title</td>
+        <td th:text="${w.presenter}">Sample presenter</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
