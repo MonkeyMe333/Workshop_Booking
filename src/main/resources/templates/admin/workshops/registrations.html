@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Registrations')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main>
+    <h1>Registrations: <span th:text="${workshop.title}">Workshop</span></h1>
+
+    <p>
+        Starts <span th:text="${#temporals.format(workshop.startTime, 'MMM d, yyyy h:mm a')}">Date</span> ·
+        Total registrations: <strong th:text="${registrations.size()}">0</strong> ·
+        Seats left: <strong th:text="${workshop.seatsLeft}">0</strong>
+    </p>
+
+    <p th:if="${registrations.isEmpty()}">No students have registered yet.</p>
+
+    <table th:unless="${registrations.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Student</th>
+            <th>Email</th>
+            <th>Booked at</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${registrations}">
+            <td th:text="${r.fullName}">Name</td>
+            <td th:text="${r.email}">email@example.com</td>
+            <td th:text="${#temporals.format(r.bookedAt, 'MMM d, yyyy h:mm a')}">Date</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/admin/workshops}">Back to manage workshops</a>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

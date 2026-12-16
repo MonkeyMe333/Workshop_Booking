@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Access denied')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main>
+    <h1>403 · Access denied</h1>
+    <p>You don't have permission to view this page.</p>
+
+    <a sec:authorize="hasRole('STUDENT')" th:href="@{/workshops}">Back to workshops</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/workshops}">Back to manage workshops</a>
+    <a sec:authorize="isAnonymous()" th:href="@{/}">Back to home</a>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
