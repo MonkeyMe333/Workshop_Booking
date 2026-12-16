@@ -1,21 +1,51 @@
 package org.workshop_booking.workshop;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.workshop_booking.app_user.AppUserDetails;
+import org.workshop_booking.booking.BookingService;
+import org.workshop_booking.error.ActionRefusedException;
 
 @Controller
+@RequestMapping("/workshops")
 public class WorkshopPageController {
 
-    private final WorkshopService service;
+    private final WorkshopService workshopService;
+    private final BookingService bookingService;
 
-    public WorkshopPageController(WorkshopService service) {
-        this.service = service;
+    public WorkshopPageController(WorkshopService workshopService, BookingService bookingService) {
+        this.workshopService = workshopService;
+        this.bookingService = bookingService;
     }
 
-    @GetMapping("/workshops")
+    @GetMapping
     public String list(Model model) {
-        model.addAttribute("workshops", service.findAll());
+        model.addAttribute("workshops", workshopService.findUpcoming());
         return "workshops/list";
+    }
+
+    @GetMapping("/{id}")
+    public String detail(@PathVariable Long id,
+                         @AuthenticationPrincipal AppUserDetails user,
+                         Model model) {
+        model.addAttribute("workshop", workshopService.findDetail(id, user.getId()));
+        return "workshops/detail";
+    }
+
+    @PostMapping("/{id}/book")
+    public String book(@PathVariable Long id,
+                       @AuthenticationPrincipal AppUserDetails user,
+                       RedirectAttributes redirect) {
+        try {
+            bookingService.book(id, user.getId());
+        } catch (ActionRefusedException e) {
+            redirect.addFlashAttribute("errorMessage", e.getMessage());
+            return "redirect:/workshops/" + id;
+        }
+        redirect.addFlashAttribute("successMessage", "Your seat is booked.");
+        return "redirect:/bookings";
     }
 }
