@@ -1,9 +1,12 @@
-package org.workshop_booking.workshop;
+package org.workshop_booking.api.workshops;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.workshop_booking.workshop.WorkshopRequest;
+import org.workshop_booking.workshop.WorkshopResponse;
+import org.workshop_booking.workshop.WorkshopService;
 
 import java.util.ArrayList;
 import java.util.List;
