@@ -9,7 +9,7 @@ public record BookingResponse(Long id, AppUser user, Workshop workshop, Timestam
     public static BookingResponse from(Booking booking) {
 	return new BookingResponse(
 		booking.getId(),
-		booking.getUser(),
+		booking.getAppUser(),
 		booking.getWorkshop(),
 		booking.getBookedAt()
 	);

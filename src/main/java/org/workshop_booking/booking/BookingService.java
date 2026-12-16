@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.workshop_booking.app_user.AppUserRepository;
 import org.workshop_booking.app_user.UserNotFoundException;
-import org.workshop_booking.error.ResourceNotFoundException;
 import org.workshop_booking.workshop.Workshop;
 import org.workshop_booking.workshop.WorkshopNotFoundException;
 import org.workshop_booking.workshop.WorkshopRepository;
@@ -47,7 +46,7 @@ public class BookingService {
     }
 
     public List<BookingResponse> findUserBookings(Long userId) {
-	return bookingRepository.findByUser_IdOrderById(userId)
+	return bookingRepository.findByAppUser_IdOrderById(userId)
 		.stream()
 		.map(BookingResponse::from)
 		.toList();

@@ -2,9 +2,7 @@ package org.workshop_booking.booking;
 
 import jakarta.persistence.*;
 import org.workshop_booking.app_user.AppUser;
-import org.workshop_booking.app_user.AppUserService;
 import org.workshop_booking.workshop.Workshop;
-import org.workshop_booking.workshop.WorkshopService;
 
 import java.sql.Timestamp;
 
@@ -16,7 +14,7 @@ public class Booking {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    private AppUser user;
+    private AppUser appUser;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Workshop workshop;
@@ -27,8 +25,8 @@ public class Booking {
     public Booking() {
     }
 
-    public Booking(AppUser user, Workshop workshop, Timestamp bookedAt) {
-	this.user = user;
+    public Booking(AppUser appUser, Workshop workshop, Timestamp bookedAt) {
+	this.appUser = appUser;
 	this.workshop = workshop;
 	this.bookedAt = bookedAt;
     }
@@ -37,8 +35,8 @@ public class Booking {
 	return id;
     }
 
-    public AppUser getUser() {
-	return user;
+    public AppUser getAppUser() {
+	return appUser;
     }
 
     public Workshop getWorkshop() {
