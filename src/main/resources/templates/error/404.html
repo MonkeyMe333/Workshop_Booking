@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Not found')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main>
+    <h1>404 · Not found</h1>
+    <p>The page or workshop you're looking for doesn't exist.</p>
+
+    <a sec:authorize="hasRole('STUDENT')" th:href="@{/workshops}">Back to workshops</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/workshops}">Back to manage workshops</a>
+    <a sec:authorize="isAnonymous()" th:href="@{/}">Back to home</a>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

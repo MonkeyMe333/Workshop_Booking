@@ -1,24 +1,44 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Workshops</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Upcoming workshops')}"></head>
 <body>
-<h1>Workshops</h1>
-<table>
-    <thead>
-    <tr>
-        <th>Title</th>
-        <th>Presenter</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="w : ${workshops}">
-        <td th:text="${w.title}">Sample title</td>
-        <td th:text="${w.presenter}">Sample presenter</td>
-    </tr>
-    </tbody>
-</table>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main>
+    <h1>Upcoming workshops</h1>
+
+    <p th:if="${workshops.isEmpty()}">There are no upcoming workshops right now.</p>
+
+    <table th:unless="${workshops.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Presenter</th>
+            <th>Duration</th>
+            <th>Starts</th>
+            <th>Seats left</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="w : ${workshops}">
+            <td th:text="${w.title}">Title</td>
+            <td th:text="${w.category}">Category</td>
+            <td th:text="${w.presenter}">Presenter</td>
+            <td th:text="${w.durationMinutes} + ' min'">60 min</td>
+            <td th:text="${#temporals.format(w.startTime, 'MMM d, yyyy h:mm a')}">Jan 1, 2027 9:00 AM</td>
+            <td>
+                <span th:if="${w.full}" class="badge-full">Full</span>
+                <span th:unless="${w.full}" th:text="${w.seatsLeft}">5</span>
+            </td>
+            <td><a th:href="@{/workshops/{id}(id=${w.id})}">Details</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
