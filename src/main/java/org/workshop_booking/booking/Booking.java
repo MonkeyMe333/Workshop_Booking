@@ -2,7 +2,9 @@ package org.workshop_booking.booking;
 
 import jakarta.persistence.*;
 import org.workshop_booking.app_user.AppUser;
+import org.workshop_booking.app_user.AppUserService;
 import org.workshop_booking.workshop.Workshop;
+import org.workshop_booking.workshop.WorkshopService;
 
 import java.sql.Timestamp;
 

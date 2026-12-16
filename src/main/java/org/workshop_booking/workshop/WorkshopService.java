@@ -4,6 +4,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -18,6 +20,14 @@ public class WorkshopService {
     public List<WorkshopResponse> findAll() {
 	return repository.findAll(Sort.by("id"))
 		.stream()
+		.map(WorkshopResponse::from)
+		.toList();
+    }
+
+    public List<WorkshopResponse> findUpcoming() {
+	return repository.findAll(Sort.by("id"))
+		.stream()
+		.filter(workshop -> workshop.getStartTime().after(Timestamp.valueOf(LocalDateTime.now())))
 		.map(WorkshopResponse::from)
 		.toList();
     }

@@ -5,7 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import org.workshop_booking.app_user.AppUserDetails;
+import org.workshop_booking.app_user.AppUser;
 import org.workshop_booking.booking.BookingService;
 import org.workshop_booking.error.ActionRefusedException;
 
@@ -28,16 +28,14 @@ public class WorkshopPageController {
     }
 
     @GetMapping("/{id}")
-    public String detail(@PathVariable Long id,
-                         @AuthenticationPrincipal AppUserDetails user,
-                         Model model) {
-        model.addAttribute("workshop", workshopService.findDetail(id, user.getId()));
+    public String detail(@PathVariable Long id, Model model) {
+        model.addAttribute("workshop", workshopService.findById(id));
         return "workshops/detail";
     }
 
     @PostMapping("/{id}/book")
     public String book(@PathVariable Long id,
-                       @AuthenticationPrincipal AppUserDetails user,
+                       @AuthenticationPrincipal AppUser user,
                        RedirectAttributes redirect) {
         try {
             bookingService.book(id, user.getId());
