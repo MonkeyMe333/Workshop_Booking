@@ -1,15 +1,15 @@
 package org.workshop_booking.app_user;
 
-import org.springframework.data.domain.Sort;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-
 @Service
 @Transactional(readOnly = true)
 public class AppUserService {
+    private static final Logger log = LoggerFactory.getLogger(AppUserService.class);
     private final AppUserRepository repository;
     private final PasswordEncoder encoder;
 
@@ -18,36 +18,13 @@ public class AppUserService {
 	this.encoder = encoder;
     }
 
-    @Transactional
-    public AppUserResponse registerStudent(SignupForm form) {
-	String passwordHash = encoder.encode(form.getPassword());
-	return AppUserResponse.from(
-		new AppUser(
-			form.getFullName(),
-			form.getEmail(),
-			passwordHash,
-			Role.STUDENT
-		)
-	);
+    public boolean emailExists(String email) {
+	return repository.existsByEmailIgnoreCase(email);
     }
 
-    @Transactional
-    public AppUserResponse registerAdmin(SignupForm form) {
-	String passwordHash = encoder.encode(form.getPassword());
-	return AppUserResponse.from(
-		new AppUser(
-			form.getFullName(),
-			form.getEmail(),
-			passwordHash,
-			Role.ADMIN
-		)
+    public void registerStudent(String fullName, String email, String password) {
+	String passwordHash = encoder.encode(password);
+	repository.save(new AppUser(fullName, email, passwordHash, Role.STUDENT)
 	);
-    }
-
-    public List<AppUserResponse> findAll() {
-	return repository.findAll(Sort.by("id"))
-		.stream()
-		.map(AppUserResponse::from)
-		.toList();
     }
 }
