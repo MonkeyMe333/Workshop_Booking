@@ -61,7 +61,6 @@ All demo accounts use the password `Password123`.
 
 ```
 src/main/java/org/workshop_booking/
-  api/workshops/   REST API from Phase 1 (/api/workshops)
   app_user/        Accounts, sign-up
   booking/         Bookings, cancellation, my bookings
   workshop/        Workshops, student pages, admin pages
@@ -76,7 +75,7 @@ src/main/resources/
 
 ### Austin Dion
 
-- Added Thymeleaf and moved the Phase 1 REST controller to `/api/workshops`
+- Added Thymeleaf and moved the Phase 1 REST controller to `/api/workshops` (Deleted later)
 - Set up the template folder structure
 - Shared layout fragment: header, navigation, flash messages, footer
 - Home page
