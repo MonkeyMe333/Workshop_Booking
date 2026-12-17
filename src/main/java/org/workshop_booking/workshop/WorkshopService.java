@@ -109,7 +109,7 @@ public class WorkshopService {
     }
 
     @Transactional
-    public WorkshopResponse update(Long id, WorkshopRequest request) {
+    public void update(Long id, WorkshopRequest request) {
 	Workshop workshop = repository.findById(id)
 		.orElseThrow(() -> new WorkshopNotFoundException(id));
 	long bookingCount = bookingRepository.countByWorkshop_Id(id);
@@ -124,7 +124,7 @@ public class WorkshopService {
 		request.capacity(),
 		request.startTime()
 	);
-	return WorkshopResponse.from(workshop);
+	WorkshopResponse.from(workshop);
     }
 
     @Transactional
@@ -133,8 +133,8 @@ public class WorkshopService {
     }
 
     @Transactional
-    public WorkshopResponse update(Long id, WorkshopForm form) {
-	return update(id, toRequest(form));
+    public void update(Long id, WorkshopForm form) {
+	update(id, toRequest(form));
     }
 
     @Transactional
