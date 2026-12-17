@@ -17,13 +17,13 @@ public class SecurityConfig {
 	http
 		.authorizeHttpRequests(auth -> auth
 			.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-			.requestMatchers(HttpMethod.GET, "/", "/workshop", "/workshop/{id}", "/css/**", "/signup")
+			.requestMatchers(HttpMethod.GET, "/", "/workshops", "/workshops/{id}", "/css/**", "/signup")
 			.permitAll()
 			.requestMatchers(HttpMethod.POST, "/signup").permitAll()
 			.requestMatchers("/admin/**").hasRole("ADMIN")
 			.anyRequest().authenticated()
 		)
-		.formLogin(login -> login.defaultSuccessUrl("/workshop").permitAll());
+		.formLogin(login -> login.defaultSuccessUrl("/workshops").permitAll());
 
 	return http.build();
     }
