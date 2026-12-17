@@ -8,40 +8,42 @@
 <main>
     <h1 th:text="${workshop.title}">Workshop title</h1>
 
-    <dl>
-        <dt>Category</dt>
-        <dd th:text="${workshop.category}">Category</dd>
+    <div class="card">
+        <dl class="details">
+            <dt>Category</dt>
+            <dd th:text="${workshop.category}">Category</dd>
 
-        <dt>Presenter</dt>
-        <dd th:text="${workshop.presenter}">Presenter</dd>
+            <dt>Presenter</dt>
+            <dd th:text="${workshop.presenter}">Presenter</dd>
 
-        <dt>Duration</dt>
-        <dd th:text="${workshop.durationMinutes} + ' minutes'">60 minutes</dd>
+            <dt>Duration</dt>
+            <dd th:text="${workshop.durationMinutes} + ' minutes'">60 minutes</dd>
 
-        <dt>Starts</dt>
-        <dd th:text="${#temporals.format(workshop.startTime, 'EEEE, MMM d, yyyy h:mm a')}">Date</dd>
+            <dt>Starts</dt>
+            <dd th:text="${#temporals.format(workshop.startTime, 'EEEE, MMM d, yyyy h:mm a')}">Date</dd>
 
-        <dt>Capacity</dt>
-        <dd th:text="${workshop.capacity}">20</dd>
+            <dt>Capacity</dt>
+            <dd th:text="${workshop.capacity}">20</dd>
 
-        <dt>Seats left</dt>
-        <dd th:text="${workshop.seatsLeft}">5</dd>
-    </dl>
+            <dt>Seats left</dt>
+            <dd th:text="${workshop.seatsLeft}">5</dd>
+        </dl>
 
-    <p th:if="${workshop.started}" class="status">Registration closed</p>
+        <p th:if="${workshop.started}" class="status">Registration closed</p>
 
-    <th:block th:unless="${workshop.started}">
-        <p th:if="${workshop.alreadyBooked}" class="status">Already booked</p>
+        <th:block th:unless="${workshop.started}">
+            <p th:if="${workshop.alreadyBooked}" class="status status-ok">Already booked</p>
 
-        <p th:if="${!workshop.alreadyBooked and workshop.full}" class="status">Full</p>
+            <p th:if="${!workshop.alreadyBooked and workshop.full}" class="status status-full">Full</p>
 
-        <form th:if="${!workshop.alreadyBooked and !workshop.full}"
-              th:action="@{/workshops/{id}/book(id=${workshop.id})}" method="post">
-            <button type="submit">Book a seat</button>
-        </form>
-    </th:block>
+            <form th:if="${!workshop.alreadyBooked and !workshop.full}"
+                  th:action="@{/workshops/{id}/book(id=${workshop.id})}" method="post">
+                <button type="submit">Book a seat</button>
+            </form>
+        </th:block>
+    </div>
 
-    <a th:href="@{/workshops}">Back to workshops</a>
+    <a class="back" th:href="@{/workshops}">&larr; Back to workshops</a>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

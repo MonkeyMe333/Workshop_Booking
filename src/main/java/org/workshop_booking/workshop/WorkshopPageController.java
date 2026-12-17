@@ -28,8 +28,11 @@ public class WorkshopPageController {
     }
 
     @GetMapping("/{id}")
-    public String detail(@PathVariable Long id, Model model) {
-        model.addAttribute("workshop", workshopService.findById(id));
+    public String detail(@PathVariable Long id,
+                         @AuthenticationPrincipal AppUser user,
+                         Model model) {
+        Long studentId = user == null ? null : user.getId();
+        model.addAttribute("workshop", workshopService.findDetail(id, studentId));
         return "workshops/detail";
     }
 

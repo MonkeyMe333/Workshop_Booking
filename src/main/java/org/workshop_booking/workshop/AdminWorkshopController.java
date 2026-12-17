@@ -24,7 +24,7 @@ public class AdminWorkshopController {
 
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("workshops", workshopService.findAll());
+        model.addAttribute("workshops", workshopService.findAllForAdmin());
         return "admin/workshops/list";
     }
 
@@ -35,12 +35,12 @@ public class AdminWorkshopController {
     }
 
     @PostMapping
-    public String create(@Valid @ModelAttribute("workshopForm") WorkshopRequest request,
+    public String create(@Valid @ModelAttribute("workshopForm") WorkshopForm form,
                          BindingResult result,
                          RedirectAttributes redirect) {
         if (!result.hasErrors()) {
             try {
-                workshopService.add(request);
+                workshopService.add(form);
                 redirect.addFlashAttribute("successMessage", "Workshop created.");
                 return "redirect:/admin/workshops";
             } catch (FieldRuleException e) {
@@ -52,20 +52,20 @@ public class AdminWorkshopController {
 
     @GetMapping("/{id}/edit")
     public String editForm(@PathVariable Long id, Model model) {
-        model.addAttribute("workshopForm", workshopService.findById(id));
+        model.addAttribute("workshopForm", workshopService.getForm(id));
         model.addAttribute("workshopId", id);
         return "admin/workshops/form";
     }
 
     @PostMapping("/{id}")
     public String update(@PathVariable Long id,
-                         @Valid @ModelAttribute("workshopForm") WorkshopRequest request,
+                         @Valid @ModelAttribute("workshopForm") WorkshopForm form,
                          BindingResult result,
                          Model model,
                          RedirectAttributes redirect) {
         if (!result.hasErrors()) {
             try {
-                workshopService.update(id, request);
+                workshopService.update(id, form);
                 redirect.addFlashAttribute("successMessage", "Workshop updated.");
                 return "redirect:/admin/workshops";
             } catch (FieldRuleException e) {
@@ -89,8 +89,8 @@ public class AdminWorkshopController {
 
     @GetMapping("/{id}/registrations")
     public String registrations(@PathVariable Long id, Model model) {
-        model.addAttribute("workshop", workshopService.findById(id));
-        model.addAttribute("registrations", bookingService.findWorkshopBookings(id));
+        model.addAttribute("workshop", workshopService.findAdminRow(id));
+        model.addAttribute("registrations", bookingService.findRegistrations(id));
         return "admin/workshops/registrations";
     }
 }

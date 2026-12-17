@@ -2,7 +2,7 @@ package org.workshop_booking.workshop;
 
 import jakarta.persistence.*;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "workshop")
@@ -27,12 +27,12 @@ public class Workshop {
     private int capacity;
 
     @Column(nullable = false)
-    private Timestamp startTime;
+    private LocalDateTime startTime;
 
     protected Workshop() {
     }
 
-    public Workshop(String title, String category, String presenter, int durationMinutes, int capacity, Timestamp startTime) {
+    public Workshop(String title, String category, String presenter, int durationMinutes, int capacity, LocalDateTime startTime) {
 	this.title = title;
 	this.category = category;
 	this.presenter = presenter;
@@ -41,7 +41,7 @@ public class Workshop {
 	this.startTime = startTime;
     }
 
-    public void updateWorkshop(String title, String category, String presenter, int durationMinutes, int capacity,  Timestamp startTime) {
+    public void updateWorkshop(String title, String category, String presenter, int durationMinutes, int capacity,  LocalDateTime startTime) {
 	this.title = title;
 	this.category = category;
 	this.presenter = presenter;
@@ -74,7 +74,7 @@ public class Workshop {
 	return capacity;
     }
 
-    public Timestamp getStartTime() {
+    public LocalDateTime getStartTime() {
 	return startTime;
     }
 }

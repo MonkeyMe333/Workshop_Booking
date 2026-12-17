@@ -3,41 +3,49 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title} + ' | Campus Workshops'">Campus Workshops</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <header th:fragment="header">
-    <nav>
-        <a th:href="@{/}">Campus Workshops</a>
+    <div class="topbar">
+        <nav class="topbar-inner">
+            <a class="brand" th:href="@{/}">Campus Workshops</a>
 
-        <th:block sec:authorize="isAnonymous()">
-            <a th:href="@{/login}">Log in</a>
-            <a th:href="@{/signup}">Sign up</a>
-        </th:block>
+            <div class="nav-links">
+                <th:block sec:authorize="isAnonymous()">
+                    <a th:href="@{/login}">Log in</a>
+                    <a th:href="@{/signup}">Sign up</a>
+                </th:block>
 
-        <th:block sec:authorize="hasRole('STUDENT')">
-            <a th:href="@{/workshops}">Workshops</a>
-            <a th:href="@{/bookings}">My bookings</a>
-        </th:block>
+                <th:block sec:authorize="hasRole('STUDENT')">
+                    <a th:href="@{/workshops}">Workshops</a>
+                    <a th:href="@{/bookings}">My bookings</a>
+                </th:block>
 
-        <th:block sec:authorize="hasRole('ADMIN')">
-            <a th:href="@{/admin/workshops}">Manage workshops</a>
-        </th:block>
+                <th:block sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/admin/workshops}">Manage workshops</a>
+                </th:block>
 
-        <th:block sec:authorize="isAuthenticated()">
-            <span sec:authentication="principal.fullName">Name</span>
-            <form th:action="@{/logout}" method="post">
-                <button type="submit">Log out</button>
-            </form>
-        </th:block>
-    </nav>
+                <th:block sec:authorize="isAuthenticated()">
+                    <span class="nav-user" sec:authentication="principal.fullName">Name</span>
+                    <form class="inline" th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn-link">Log out</button>
+                    </form>
+                </th:block>
+            </div>
+        </nav>
+    </div>
 
-    <p th:if="${successMessage}" th:text="${successMessage}" class="flash success"></p>
-    <p th:if="${errorMessage}" th:text="${errorMessage}" class="flash error"></p>
+    <div class="flashes" th:if="${successMessage != null or errorMessage != null}">
+        <p th:if="${successMessage}" th:text="${successMessage}" class="flash success"></p>
+        <p th:if="${errorMessage}" th:text="${errorMessage}" class="flash error"></p>
+    </div>
 </header>
 
-<footer th:fragment="footer">
+<footer th:fragment="footer" class="site-footer">
     <p>CPRO 2221 · Campus Workshop Booking System</p>
 </footer>
 

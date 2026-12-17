@@ -4,16 +4,16 @@ import jakarta.validation.constraints.NotNull;
 import org.workshop_booking.app_user.AppUser;
 import org.workshop_booking.workshop.Workshop;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 public record BookingRequest(
     @NotNull
-    AppUser user,
+    AppUser student,
 
     @NotNull
     Workshop workshop,
 
     @NotNull
-    Timestamp bookedTime
+    LocalDateTime bookedAt
     ) {
 }

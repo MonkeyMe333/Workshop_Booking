@@ -1,8 +1,8 @@
 package org.workshop_booking.workshop;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
-public record WorkshopResponse(Long id, String title, String category, String presenter, int durationMinutes, int capacity, Timestamp startTime) {
+public record WorkshopResponse(Long id, String title, String category, String presenter, int durationMinutes, int capacity, LocalDateTime startTime) {
 
     public static WorkshopResponse from(Workshop workshop) {
         return new WorkshopResponse(

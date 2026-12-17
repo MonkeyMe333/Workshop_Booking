@@ -8,33 +8,37 @@
 <main>
     <h1>My bookings</h1>
 
-    <p th:if="${bookings.isEmpty()}">You have no bookings yet. <a th:href="@{/workshops}">Browse workshops</a></p>
+    <p th:if="${bookings.isEmpty()}" class="empty">
+        You have no bookings yet. <a th:href="@{/workshops}">Browse workshops</a>
+    </p>
 
-    <table th:unless="${bookings.isEmpty()}">
-        <thead>
-        <tr>
-            <th>Workshop</th>
-            <th>Starts</th>
-            <th>Booked at</th>
-            <th></th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="b : ${bookings}">
-            <td th:text="${b.workshopTitle}">Title</td>
-            <td th:text="${#temporals.format(b.workshopStartTime, 'MMM d, yyyy h:mm a')}">Date</td>
-            <td th:text="${#temporals.format(b.bookedAt, 'MMM d, yyyy h:mm a')}">Date</td>
-            <td>
-                <form th:if="${b.cancellable}"
-                      th:action="@{/bookings/{id}/cancel(id=${b.id})}" method="post"
-                      onsubmit="return confirm('Cancel this booking?');">
-                    <button type="submit">Cancel</button>
-                </form>
-                <span th:unless="${b.cancellable}">Started</span>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="table-wrap" th:unless="${bookings.isEmpty()}">
+        <table>
+            <thead>
+            <tr>
+                <th>Workshop</th>
+                <th>Starts</th>
+                <th>Booked at</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${bookings}">
+                <td th:text="${b.workshopTitle}">Title</td>
+                <td th:text="${#temporals.format(b.workshopStartTime, 'MMM d, yyyy h:mm a')}">Date</td>
+                <td th:text="${#temporals.format(b.bookedAt, 'MMM d, yyyy h:mm a')}">Date</td>
+                <td>
+                    <form th:if="${b.cancellable}"
+                          th:action="@{/bookings/{id}/cancel(id=${b.id})}" method="post"
+                          onsubmit="return confirm('Cancel this booking?');">
+                        <button type="submit" class="btn-danger btn-small">Cancel</button>
+                    </form>
+                    <span th:unless="${b.cancellable}" class="badge">Started</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

@@ -12,9 +12,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/workshops")    // after
+@RequestMapping("/api/workshops")
 public class WorkshopController {
-    private WorkshopService service;
+    private final WorkshopService service;
 
     public WorkshopController(WorkshopService service) {
 	this.service = service;

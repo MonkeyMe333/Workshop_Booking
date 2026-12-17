@@ -3,7 +3,7 @@ package org.workshop_booking.workshop;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 public record WorkshopRequest(
         @NotBlank(message = "Title is required.")
@@ -30,6 +30,6 @@ String title,
 
 @NotNull(message = "Start time is required.")
 @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
-        Timestamp startTime
+        LocalDateTime startTime
 ) {
 }

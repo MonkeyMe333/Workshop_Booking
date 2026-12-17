@@ -6,39 +6,52 @@
 <header th:replace="~{fragments/layout :: header}"></header>
 
 <main>
-    <h1>Manage workshops</h1>
+    <div class="page-head">
+        <h1>Manage workshops</h1>
+        <a class="btn" th:href="@{/admin/workshops/new}">New workshop</a>
+    </div>
 
-    <a th:href="@{/admin/workshops/new}">New workshop</a>
+    <p th:if="${workshops.isEmpty()}" class="empty">No workshops yet.</p>
 
-    <table>
-        <thead>
-        <tr>
-            <th>Title</th>
-            <th>Starts</th>
-            <th>Capacity</th>
-            <th>Bookings</th>
-            <th>Seats left</th>
-            <th></th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="w : ${workshops}">
-            <td th:text="${w.title}">Title</td>
-            <td th:text="${#temporals.format(w.startTime, 'MMM d, yyyy h:mm a')}">Date</td>
-            <td th:text="${w.capacity}">20</td>
-            <td th:text="${w.bookingCount}">3</td>
-            <td th:text="${w.seatsLeft}">17</td>
-            <td>
-                <a th:href="@{/admin/workshops/{id}/edit(id=${w.id})}">Edit</a>
-                <a th:href="@{/admin/workshops/{id}/registrations(id=${w.id})}">Registrations</a>
-                <form th:action="@{/admin/workshops/{id}/delete(id=${w.id})}" method="post"
-                      onsubmit="return confirm('Delete this workshop?');">
-                    <button type="submit">Delete</button>
-                </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="table-wrap" th:unless="${workshops.isEmpty()}">
+        <table>
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Starts</th>
+                <th>Capacity</th>
+                <th>Bookings</th>
+                <th>Seats left</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="w : ${workshops}">
+                <td>
+                    <span th:text="${w.title}">Title</span>
+                    <span th:if="${w.started}" class="badge">Past</span>
+                </td>
+                <td th:text="${#temporals.format(w.startTime, 'MMM d, yyyy h:mm a')}">Date</td>
+                <td th:text="${w.capacity}">20</td>
+                <td th:text="${w.bookingCount}">3</td>
+                <td>
+                    <span th:if="${w.full}" class="badge badge-full">Full</span>
+                    <span th:unless="${w.full}" th:text="${w.seatsLeft}">17</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a th:href="@{/admin/workshops/{id}/edit(id=${w.id})}">Edit</a>
+                        <a th:href="@{/admin/workshops/{id}/registrations(id=${w.id})}">Registrations</a>
+                        <form th:action="@{/admin/workshops/{id}/delete(id=${w.id})}" method="post"
+                              onsubmit="return confirm('Delete this workshop?');">
+                            <button type="submit" class="btn-danger btn-small">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

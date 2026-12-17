@@ -20,14 +20,16 @@ public class BookingController {
 
     @GetMapping
     public String list(@AuthenticationPrincipal AppUser user, Model model) {
-        model.addAttribute("bookings", bookingService.findUserBookings(user.getId()));
+        model.addAttribute("bookings", bookingService.findStudentBookings(user.getId()));
         return "bookings/list";
     }
 
     @PostMapping("/{id}/cancel")
-    public String cancel(@PathVariable Long id, RedirectAttributes redirect) {
+    public String cancel(@PathVariable Long id,
+                         @AuthenticationPrincipal AppUser user,
+                         RedirectAttributes redirect) {
         try {
-            bookingService.cancel(id);
+            bookingService.cancel(id, user.getId());
         } catch (ActionRefusedException e) {
             redirect.addFlashAttribute("errorMessage", e.getMessage());
             return "redirect:/bookings";

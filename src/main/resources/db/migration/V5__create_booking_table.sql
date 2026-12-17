@@ -1,9 +1,10 @@
 create table booking
 (
-    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
-    app_user_id BIGINT   NOT NULL,
-    workshop_id BIGINT   NOT NULL,
-    booked_at   DATETIME NOT NULL,
-    constraint fk_booking_app_user foreign key (app_user_id) references  app_user (id),
-    constraint fk_booking_workshop foreign key (workshop_id) references workshop (id)
-)
+    id          bigint auto_increment primary key,
+    student_id  bigint   not null,
+    workshop_id bigint   not null,
+    booked_at   datetime not null,
+    constraint fk_booking_student foreign key (student_id) references app_user (id),
+    constraint fk_booking_workshop foreign key (workshop_id) references workshop (id),
+    constraint uq_booking_student_workshop unique (student_id, workshop_id)
+);

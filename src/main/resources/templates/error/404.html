@@ -6,12 +6,17 @@
 <header th:replace="~{fragments/layout :: header}"></header>
 
 <main>
-    <h1>404 · Not found</h1>
-    <p>The page or workshop you're looking for doesn't exist.</p>
+    <section class="error-page">
+        <p class="error-code">404</p>
+        <h1>Not found</h1>
+        <p class="muted">The page or workshop you're looking for doesn't exist.</p>
 
-    <a sec:authorize="hasRole('STUDENT')" th:href="@{/workshops}">Back to workshops</a>
-    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/workshops}">Back to manage workshops</a>
-    <a sec:authorize="isAnonymous()" th:href="@{/}">Back to home</a>
+        <div class="hero-actions">
+            <a class="btn" sec:authorize="hasRole('STUDENT')" th:href="@{/workshops}">Back to workshops</a>
+            <a class="btn" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/workshops}">Back to manage workshops</a>
+            <a class="btn" sec:authorize="isAnonymous()" th:href="@{/}">Back to home</a>
+        </div>
+    </section>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

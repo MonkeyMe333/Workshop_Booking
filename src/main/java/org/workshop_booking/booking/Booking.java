@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import org.workshop_booking.app_user.AppUser;
 import org.workshop_booking.workshop.Workshop;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "booking")
@@ -14,19 +14,20 @@ public class Booking {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    private AppUser appUser;
+    @JoinColumn(name = "student_id")
+    private AppUser student;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Workshop workshop;
 
     @Column(nullable = false)
-    private Timestamp bookedAt;
+    private LocalDateTime bookedAt;
 
-    public Booking() {
+    protected Booking() {
     }
 
-    public Booking(AppUser appUser, Workshop workshop, Timestamp bookedAt) {
-	this.appUser = appUser;
+    public Booking(AppUser student, Workshop workshop, LocalDateTime bookedAt) {
+	this.student = student;
 	this.workshop = workshop;
 	this.bookedAt = bookedAt;
     }
@@ -35,15 +36,15 @@ public class Booking {
 	return id;
     }
 
-    public AppUser getAppUser() {
-	return appUser;
+    public AppUser getStudent() {
+	return student;
     }
 
     public Workshop getWorkshop() {
 	return workshop;
     }
 
-    public Timestamp getBookedAt() {
+    public LocalDateTime getBookedAt() {
 	return bookedAt;
     }
 }

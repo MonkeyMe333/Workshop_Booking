@@ -1,0 +1,2 @@
+spring.datasource.username=your-mysql-user
+spring.datasource.password=your-mysql-password
